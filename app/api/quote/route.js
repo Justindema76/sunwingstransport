@@ -24,13 +24,14 @@ function validate(body) {
   if (!name) fieldErrors.name = 'Enter your name.';
   if (digits.length < 10) fieldErrors.phone = 'Enter a phone number with at least 10 digits.';
 
+  if (!email) fieldErrors.email = 'Enter your email address.';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = 'Enter a valid email address.';
+
   if (contactRequest) {
     if (!clean(body.message, 3000)) fieldErrors.message = 'Enter a message.';
     return fieldErrors;
   }
 
-  if (!email) fieldErrors.email = 'Enter your email address.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = 'Enter a valid email address.';
   if (!clean(body.service, 160)) fieldErrors.service = 'Choose a service.';
   if (!body.preferredDate) fieldErrors.preferredDate = 'Choose a date.';
   else if (!/^\d{4}-\d{2}-\d{2}$/.test(String(body.preferredDate))) fieldErrors.preferredDate = 'Choose a valid date.';

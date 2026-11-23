@@ -5,6 +5,7 @@ import { useState } from 'react';
 const initialState = {
   name: '',
   phone: '',
+  email: '',
   service: '',
   message: '',
   website: '',
@@ -90,6 +91,12 @@ export default function ContactForm({ services = [], title = 'Contact Sunwings',
           {errorFor('phone') ? <small className="field-error">{errorFor('phone')}</small> : null}
         </label>
       </div>
+
+      <label className={errorFor('email') ? 'field-has-error' : ''}>
+        Email *
+        <input required type="email" name="email" autoComplete="email" inputMode="email" value={form.email} onChange={update} placeholder="you@email.com" aria-invalid={Boolean(errorFor('email'))}/>
+        {errorFor('email') ? <small className="field-error">{errorFor('email')}</small> : null}
+      </label>
 
       <label>
         Service
