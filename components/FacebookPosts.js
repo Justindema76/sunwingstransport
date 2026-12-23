@@ -1,6 +1,9 @@
 // Facebook posts synced in Admin › Integrations. Used for the "Latest from Sunwings" section
 // (a few posts + "See all posts") and the full posts page (all=true). Shows nothing until posts
 // exist (or when "Show this on the Sunwings website" is off).
+import { getSitePhone } from '@/lib/content';
+import { followPhone } from '@/lib/phone';
+
 const FEED_URL = 'https://admin.justindematteis.com/api/public/sunwings-facebook-posts';
 
 export async function loadFacebookPosts(limit = 6) {
@@ -9,7 +12,9 @@ export async function loadFacebookPosts(limit = 6) {
     if (!response.ok) return [];
     const data = await response.json();
     const posts = data?.enabled && Array.isArray(data.posts) ? data.posts : [];
-    return posts.filter(post => post.message || post.image_url);
+    const phone = await getSitePhone();
+    return posts.filter(post => post.message || post.image_url)
+      .map(post => ({ ...post, message: followPhone(post.message, phone) }));
   } catch {
     return [];
   }

@@ -1,3 +1,4 @@
+import { FALLBACK_PHONE } from '@/lib/phone';
 import Link from 'next/link';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema';
 import PageHero from '@/components/PageHero';
@@ -66,7 +67,7 @@ export default async function ServicePage({ params }) {
     provider: {
       '@type': 'MovingCompany',
       name: settings.site_name || 'Sunwings Transport',
-      telephone: settings.phone || '1-800-555-5555',
+      telephone: settings.phone || FALLBACK_PHONE,
       url: getBaseUrl(),
     },
     areaServed: pricing?.regions?.length

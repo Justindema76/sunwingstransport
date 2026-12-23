@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import QuoteDrawerTrigger from './QuoteDrawerTrigger';
-import { telHref } from '@/lib/phone';
+import { FALLBACK_PHONE, telHref } from '@/lib/phone';
 
 
 function SmartLink({ href = '#', children }) {
@@ -18,7 +18,7 @@ const SOCIAL_NETWORKS = [
 ];
 
 export default function Footer({ settings, globalFooter = {}, socialLinks = {} }) {
-  const phone = settings?.phone || '647-526-5132';
+  const phone = settings?.phone || FALLBACK_PHONE;
   const logo = globalFooter.logo || 'https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/sunwings/1791334339517-SUNWING-site-logo.png';
   const brand = globalFooter.brand || 'Sunwings Transport';
   const tagline = globalFooter.tagline || 'Reliable • On-Time • Professional. Moving, delivery and commercial transport from Toronto to Niagara.';

@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { Phone } from 'lucide-react';
-import { telHref } from '@/lib/phone';
+import { FALLBACK_PHONE, telHref } from '@/lib/phone';
 
 
 export default function HomeHero({ settings }) {
-  const phone = settings?.phone || '647-526-5132';
+  const phone = settings?.phone || FALLBACK_PHONE;
 
   return (
     <section className="hero">

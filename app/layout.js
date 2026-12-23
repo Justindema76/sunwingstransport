@@ -1,3 +1,4 @@
+import { FALLBACK_PHONE } from '@/lib/phone';
 import './globals.css';
 import './phone.css';
 import Header from '@/components/Header';
@@ -89,7 +90,7 @@ export default async function RootLayout({ children }) {
     name: settings.site_name || 'Sunwings Transport',
     url: baseUrl,
     logo: headerProps.logo || undefined,
-    telephone: settings.phone || '647-526-5132',
+    telephone: settings.phone || FALLBACK_PHONE,
     description: settings.seo_description || 'Residential moving, furniture delivery and commercial transport services.',
     sameAs: sameAs.length ? sameAs : undefined,
     areaServed: [

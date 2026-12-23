@@ -10,7 +10,7 @@ import QuoteDrawerTrigger from '@/components/QuoteDrawerTrigger';
 import { getBaseUrl, getLocationBySlug, getLocations, getServices, getSiteSettings } from '@/lib/content';
 import { SNOW_SLUG, getSiteContent, pricedServicesForLocation, snowTownHref } from '@/lib/siteContent';
 import { notFound } from 'next/navigation';
-import { telHref } from '@/lib/phone';
+import { FALLBACK_PHONE, telHref } from '@/lib/phone';
 import { routeHref, routesForTown } from '@/lib/routes';
 import PhotoGallery from '@/components/PhotoGallery';
 import { extractAllPhotos } from '@/lib/servicePhotos';
@@ -64,7 +64,7 @@ export default async function LocationPage({ params }) {
     '@context':'https://schema.org',
     '@type':'MovingCompany',
     name:settings.site_name || 'Sunwings Transport',
-    telephone:settings.phone || '1-800-555-5555',
+    telephone:settings.phone || FALLBACK_PHONE,
     url:getBaseUrl(),
     areaServed:{ '@type':'City', name:location.title },
   };

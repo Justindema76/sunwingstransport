@@ -17,7 +17,7 @@ import { photoSettings, pricingPanel, serviceSlides } from './heroSlides';
 import CodeStudioBanner from './CodeStudioBanner';
 import { getCodeStudioBanner } from '@/lib/codeStudio';
 import { getSiteContent } from '@/lib/siteContent';
-import { telHref } from '@/lib/phone';
+import { FALLBACK_PHONE, telHref } from '@/lib/phone';
 
 
 function SmartLink({ to, className = 'btn btn-accent', children, action = '' }) {
@@ -213,7 +213,7 @@ function Faq({ p }) {
 }
 
 function ContactPanel({ p, services, settings }) {
-  const phone = settings?.phone || '647-526-5132';
+  const phone = settings?.phone || FALLBACK_PHONE;
   return (
     <section className={sectionClass(p)}>
       <div className="container with-side contact-layout">

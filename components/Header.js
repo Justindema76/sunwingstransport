@@ -3,7 +3,7 @@ import { ChevronDown, Phone, Snowflake } from 'lucide-react';
 import MobileNav from './MobileNav';
 import NavDropdownCloser from './NavDropdownCloser';
 import TopbarFlip from './TopbarFlip';
-import { telHref } from '@/lib/phone';
+import { FALLBACK_PHONE, telHref } from '@/lib/phone';
 import './logoBadge.css';
 
 function on(value, fallback=true){return value==null||value===''?fallback:String(value)!=='false'}
@@ -18,7 +18,7 @@ function SmartNavLink({ href = '#', children, className = '' }) {
 // its own menu. With badgeHref the label is its own link (the logo still goes to homeHref).
 // regions: [{ label, href, current }] shows a two-way switch beside the logo (Toronto & GTA / Hamilton & Niagara).
 export default function Header({ settings, services = [], globalHeader = {}, promo = null, navLinks = null, homeHref = '/', topbarLine = '', badge = '', badgeHref = '', regions = null }) {
-  const phone = settings?.phone || '647-526-5132';
+  const phone = settings?.phone || FALLBACK_PHONE;
   const logo = globalHeader.logo || settings?.logo_url || 'https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/sunwings/1791334339517-SUNWING-site-logo.png';
   const brand = settings?.site_name || globalHeader.brand || 'Sun Wings';
   const topbarEmphasis = settings?.topbar_emphasis || globalHeader.topbarEmphasis || 'Reliable • On-Time • Professional';
