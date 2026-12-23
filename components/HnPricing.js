@@ -117,11 +117,11 @@ export default function HnPricing({ pricing, phone = '' }) {
           <div className="container">
             <div className="section-head">
               <span className="kicker">Local moves</span>
-              <h2>Hourly rates inside Hamilton & Niagara.</h2>
-              <p>For moves and deliveries that stay in the region. You only pay for the time on the job.</p>
+              <h2>Moves inside Hamilton & Niagara.</h2>
+              <p>For moves and deliveries that stay in the region. Tell us what’s moving and you get a written price before you book.</p>
             </div>
             <div className="grid-3">
-              {hourly.map(item => <PriceCard key={item.title} item={item} button="Book this crew"/>)}
+              {hourly.map(item => <PriceCard key={item.title} item={item} button="Get my price"/>)}
             </div>
           </div>
         </section>
