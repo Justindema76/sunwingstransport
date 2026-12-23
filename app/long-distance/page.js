@@ -13,7 +13,6 @@ import { PHOTO_ROOT, heroImage, movingPhotos } from '@/lib/longDistancePhotos';
 
 const TITLE = 'Long-Distance Movers Toronto, Hamilton & Niagara | Sunwings';
 const DESCRIPTION = 'Long-distance and intercity moves between Toronto, Hamilton, Mississauga, St. Catharines and Niagara Falls. Carefully planned residential moves with tailored quotes, access planning and owner review.';
-const imagePreview = (url, width, height) => `${url.replace('/object/public/', '/render/image/public/')}?width=${width}&height=${height}&resize=cover&quality=80`;
 const faqs = [
   { question: 'What affects a long-distance moving quote?', answer: 'The route, full inventory, crew and vehicle requirements, loading and unloading time, stairs, elevators and carrying distances all affect the quote. Packing, furniture preparation and any additional stops must be agreed in advance.' },
   { question: 'Do you arrange the crew and vehicle?', answer: 'Sunwings reviews and coordinates the moving plan. Crew and vehicle arrangements, including any moving partner involved, are confirmed before booking and require owner approval.' },
@@ -62,7 +61,7 @@ export default async function LongDistancePage() {
             <h2 id="moving-work-heading">Real homes. Carefully prepared moves.</h2>
             <p>Photos from Sunwings residential moving jobs, showing loading access, protected furniture and household belongings. Your route, crew, vehicle and service scope are confirmed for your own move.</p>
           </div>
-          <PhotoGallery photos={movingPhotos.map(photo => ({ thumb: imagePreview(`${PHOTO_ROOT}${photo.file}`, 640, 640), full: imagePreview(`${PHOTO_ROOT}${photo.file}`, 1600, 1600).replace('resize=cover', 'resize=contain'), alt: photo.alt, caption: photo.caption }))}/>
+          <PhotoGallery photos={movingPhotos.map(photo => ({ thumb: `${PHOTO_ROOT}${photo.file}`, full: `${PHOTO_ROOT}${photo.file}`, alt: photo.alt, caption: photo.caption }))}/>
         </div>
       </section>
 
