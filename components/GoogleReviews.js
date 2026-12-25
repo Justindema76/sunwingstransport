@@ -4,7 +4,7 @@ import TrustindexWidget from './TrustindexWidget';
 // "What customers say" on the homepage: rating + latest Google reviews, synced in
 // Admin › Integrations › Sync Google Reviews (saved as the "google_reviews" setting).
 // Shows nothing until reviews have been synced.
-const REVIEWS_LINK = 'https://search.google.com/local/reviews?placeid=ChIJXTBVHE3zTkcRiUEmU5P3CsI';
+const REVIEWS_LINK = 'https://www.google.com/maps/place/?q=place_id:ChIJXTBVHE3zTkcRiUEmU5P3CsI';
 
 function readSnapshot(value) {
   try {

@@ -5,7 +5,8 @@ import { getSocialLinks } from '@/lib/content';
 // The full list of Sunwings Facebook posts, for the main site and the Hamilton & Niagara section.
 export default async function FacebookFeedPage({ settings = {}, home = '/', placement = 'facebook', fallbackImage = '' }) {
   const [posts, social] = await Promise.all([loadFacebookPosts(48), getSocialLinks()]);
-  const facebookUrl = social?.facebook || '';
+  const fb = social?.facebook;
+  const facebookUrl = (fb && typeof fb === 'object' ? fb.url : fb) || '';
   return (
     <>
       <PageHero
