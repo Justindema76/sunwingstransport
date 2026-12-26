@@ -15,6 +15,7 @@ import { getBaseUrl, getGlobalBlockProps, getGlobalSection, getGlobalStyles, get
 export async function generateMetadata() {
   const settings = await getSiteSettings();
   const baseUrl = getBaseUrl();
+  const offline = String(settings.site_offline || '') === '1';
   const title = settings.seo_title || 'Sunwings Transport | Moving, Delivery & Commercial Transport';
   const description = settings.seo_description || 'Residential moving, furniture delivery, commercial transport, warehouse support and general labour across Toronto, the GTA, Hamilton and Niagara.';
   const image = settings.seo_image || '';
@@ -23,8 +24,8 @@ export async function generateMetadata() {
   return {
     metadataBase: new URL(baseUrl),
     robots: {
-      index: isProductionDeploy,
-      follow: isProductionDeploy,
+      index: isProductionDeploy && !offline,
+      follow: isProductionDeploy && !offline,
     },
     title: {
       default: title,
@@ -64,6 +65,19 @@ export default async function RootLayout({ children }) {
     getGlobalSection('footer'),
     getSocialLinks(),
   ]);
+  // Site switch (Admin › Settings › take the whole site offline): show only the logo.
+  if (String(settings.site_offline || '') === '1') {
+    return (
+      <html lang="en-CA">
+        <body style={{ margin: 0, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#ffffff', fontFamily: 'Arial, Helvetica, sans-serif', padding: '24px', boxSizing: 'border-box' }}>
+          <div style={{ textAlign: 'center', maxWidth: 420 }}>
+            <img src="https://nowsajdmbpxvlvrhopjg.supabase.co/storage/v1/object/public/site-assets/sunwings/1791151104850-Sunwings-Transport-Logo.png" alt="Sunwings Transport" style={{ width: '100%', maxWidth: 320, height: 'auto' }}/>
+          </div>
+        </body>
+      </html>
+    );
+  }
+
   // Snow offer (Admin › Promotions & Banners › Pop-up) flips into the top bar on every page.
   const { popup, pricing } = await getSiteContent();
   // Label next to the logo ('Toronto & GTA'): Admin › Hamilton & Niagara › Look & colours.
